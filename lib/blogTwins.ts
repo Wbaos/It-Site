@@ -45,6 +45,8 @@ export const BLOG_ES_PATHS: Record<string, string> = {
     "/es/blog/reglas-de-riego-miami-dade-broward",
   "why-sprinkler-systems-fail-broward":
     "/es/blog/por-que-fallan-sprinklers-broward",
+  "why-one-sprinkler-zone-stays-on":
+    "/es/blog/por-que-una-zona-de-sprinklers-se-queda-encendida",
 };
 
 export function blogHref(slug: string, locale: "en" | "es"): string {
