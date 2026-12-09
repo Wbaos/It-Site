@@ -8,6 +8,7 @@ export type ApiService = {
   navDescription?: string;
   navDescriptionEs?: string;
   icon?: { alt?: string; asset?: { url?: string } };
+  image?: { alt?: string; asset?: { url?: string } };
   price?: number;
   showPrice?: boolean;
   pricingModel?: "flat" | "hourly";
@@ -126,6 +127,10 @@ export async function getServiceCategories(): Promise<ApiCategory[]> {
       asset->{url},
       alt
     },
+    image {
+      asset->{url},
+      alt
+    },
     price,
     showPrice,
     pricingModel,
@@ -153,6 +158,7 @@ export async function getServiceCategories(): Promise<ApiCategory[]> {
       navDescription: srv.navDescription,
       navDescriptionEs: srv.navDescriptionEs,
       icon: srv.icon,
+      image: srv.image,
       price: srv.price,
       showPrice: srv.showPrice,
       pricingModel: srv.pricingModel,
