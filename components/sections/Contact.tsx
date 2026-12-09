@@ -29,6 +29,8 @@ export default function Contact({
         emailPlaceholder: "juan@empresa.com",
         company: "Empresa",
         companyPlaceholder: "Tu empresa",
+        address: "Dirección",
+        addressPlaceholder: "123 Calle Principal, Miami, FL",
         message: "Mensaje",
         messagePlaceholder:
           "Cuéntanos qué necesitas (reparación de sprinklers/irrigación o cámaras de seguridad)...",
@@ -45,6 +47,8 @@ export default function Contact({
         emailPlaceholder: "john@company.com",
         company: "Company",
         companyPlaceholder: "Your Company",
+        address: "Address",
+        addressPlaceholder: "123 Main St, Miami, FL",
         message: "Message",
         messagePlaceholder:
           "Tell us what you need help with (sprinkler repair/irrigation or security cameras)...",
@@ -69,6 +73,7 @@ export default function Contact({
       name: String(formData.get("name") || ""),
       email: String(formData.get("email") || ""),
       company: String(formData.get("company") || ""),
+      address: String(formData.get("address") || ""),
       message: String(formData.get("message") || ""),
     };
 
@@ -131,7 +136,9 @@ export default function Contact({
           style={{
             display: "block",
             width: "fit-content",
-            margin: "12px auto 0",
+            margin: "16px auto 0",
+            padding: "0.95rem 1.9rem",
+            lineHeight: 1.25,
             textAlign: "center",
             textDecoration: "none",
           }}
@@ -179,6 +186,15 @@ export default function Contact({
               name="company"
               className="input"
               placeholder={t.companyPlaceholder}
+            />
+          </div>
+
+          <div className="field">
+            <label className="label">{t.address}</label>
+            <input
+              name="address"
+              className="input"
+              placeholder={t.addressPlaceholder}
             />
           </div>
 

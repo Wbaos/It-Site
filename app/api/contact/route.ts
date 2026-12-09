@@ -19,7 +19,8 @@ export async function POST(req: Request) {
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim();
     const message = String(body.message || "").trim();
-    const company = String(body.company || "").trim(); 
+    const company = String(body.company || "").trim();
+    const address = String(body.address || "").trim();
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
       email,
       message,
       company,
+      address,
       date: new Date(),
     });
 
@@ -79,6 +81,7 @@ export async function POST(req: Request) {
           name,
           email,
           company: company || undefined,
+          address: address || undefined,
           message,
         },
         source: "api.contact",
