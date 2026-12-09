@@ -28,6 +28,8 @@ const TEXT: Record<
     namePlaceholder: string;
     phoneLabel: string;
     phonePlaceholder: string;
+    addressLabel: string;
+    addressPlaceholder: string;
     messageLabel: string;
     messagePlaceholder: string;
     submit: string;
@@ -46,6 +48,8 @@ const TEXT: Record<
     namePlaceholder: "Jane Smith",
     phoneLabel: "Phone number",
     phonePlaceholder: "(786) 555-1234",
+    addressLabel: "Address (optional)",
+    addressPlaceholder: "123 Main St, Miami, FL",
     messageLabel: "What do you need? (optional)",
     messagePlaceholder: "e.g. Two zones not turning on, and a leak near the driveway",
     submit: "Request a callback",
@@ -64,6 +68,8 @@ const TEXT: Record<
     namePlaceholder: "María García",
     phoneLabel: "Número de teléfono",
     phonePlaceholder: "(786) 555-1234",
+    addressLabel: "Dirección (opcional)",
+    addressPlaceholder: "123 Calle Principal, Miami, FL",
     messageLabel: "¿Qué necesitas? (opcional)",
     messagePlaceholder: "Ej.: dos zonas no encienden y hay una fuga cerca de la entrada",
     submit: "Pide que te llamemos",
@@ -92,6 +98,7 @@ export default function QuickLeadForm({
   const t = TEXT[locale];
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -111,7 +118,15 @@ export default function QuickLeadForm({
         body: JSON.stringify({
           service,
           contact: { firstName: name.trim(), phone: phone.trim() },
-          location: cityName ? { city: cityName } : undefined,
+          location:
+            cityName || address.trim()
+              ? {
+                  ...(cityName ? { city: cityName } : {}),
+                  ...(address.trim()
+                    ? { streetAddress: address.trim() }
+                    : {}),
+                }
+              : undefined,
           details: {
             projectDetails: message.trim() || undefined,
             wantsTechnicianVisitFirst: false,
@@ -205,6 +220,20 @@ export default function QuickLeadForm({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
+              />
+            </div>
+            <div className="quick-lead__field">
+              <label className="quick-lead__label" htmlFor="quick-lead-address">
+                {t.addressLabel}
+              </label>
+              <input
+                id="quick-lead-address"
+                className="quick-lead__input"
+                type="text"
+                autoComplete="street-address"
+                placeholder={t.addressPlaceholder}
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
               />
             </div>
             <div className="quick-lead__field">
