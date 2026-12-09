@@ -13,6 +13,7 @@ import SvgIcon from "@/components/common/SvgIcons";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import MobileServicesPanel from "./MobileServicesPanel";
 import ServiceGroupList from "./ServiceGroupList";
+import ServiceCardGrid from "./ServiceCardGrid";
 import { groupTitleEs } from "@/lib/groupTitlesEs";
 import { serviceHref } from "@/lib/serviceTwins";
 import { FALLBACK_SETTINGS } from "@/lib/sanitySettings";
@@ -496,24 +497,16 @@ export default function Navbar({
                         </h4>
                       </div>
                       <div className="submenu-body">
-                        <div className="submenu-columns">
-                          <div className="submenu-left-column">
-                            <ServiceGroupList
-                              title={
-                                isSpanishPage
-                                  ? groupTitleEs(group.slug, group.title)
-                                  : group.title
-                              }
-                              locale={isSpanishPage ? "es" : "en"}
-                              items={group.services}
-                              onSelect={(srv) => {
-                                closeAllMenus();
-                                if (srv?.slug) router.push(serviceHref(srv.slug, isSpanishPage ? "es" : "en"));
-                              }}
-                            />
-                          </div>
-                          {group.promo?.enabled && (
-                            <div className="submenu-right-column">
+                        <ServiceCardGrid
+                          locale={isSpanishPage ? "es" : "en"}
+                          items={group.services}
+                          onSelect={(srv) => {
+                            closeAllMenus();
+                            if (srv?.slug) router.push(serviceHref(srv.slug, isSpanishPage ? "es" : "en"));
+                          }}
+                        />
+                        {group.promo?.enabled && (
+                          <div className="submenu-promo-band">
                               <div className="promo-card">
                                 {group.promo.icon?.asset?.url && (
                                   <div className="promo-icon">
@@ -534,9 +527,8 @@ export default function Navbar({
                                   <button className="promo-btn">{group.promo.buttonText}</button>
                                 )}
                               </div>
-                            </div>
-                          )}
-                        </div>
+                          </div>
+                        )}
                       </div>
                     </>
                   );
