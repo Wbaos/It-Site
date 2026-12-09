@@ -21062,8 +21062,19 @@ h2,
 .heritage-blog-image {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
+}
+
+/* Uniform thumbnail boxes: every post photo is cropped to the same
+   aspect ratio (featured 5:3, rows 4:3) so the list never shows
+   mixed image sizes regardless of the source photo's shape. */
+.heritage-blog-feature .heritage-blog-thumb {
+  aspect-ratio: 5 / 3;
+}
+
+.heritage-blog-row .heritage-blog-thumb {
+  aspect-ratio: 4 / 3;
 }
 
 /* Category eyebrow above the title (not overlaid on the photo): the

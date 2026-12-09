@@ -58,6 +58,7 @@ export async function sendCompanyContactNotificationEmail(params: {
     name: string;
     email: string;
     company?: string;
+    address?: string;
     message: string;
   };
   source: string;
@@ -82,6 +83,7 @@ export async function sendCompanyContactNotificationEmail(params: {
   const contactName = escapeHtml(contact?.name || "Contact");
   const contactEmail = String(contact?.email || "").trim();
   const contactCompany = escapeHtml(contact?.company || "");
+  const contactAddress = escapeHtml(contact?.address || "");
   const contactMessage = escapeHtml(contact?.message || "").replace(/\n/g, "<br />");
   const receivedAt = new Date().toLocaleString();
 
@@ -91,6 +93,7 @@ export async function sendCompanyContactNotificationEmail(params: {
     <p><b>Name:</b> ${contactName}</p>
     <p><b>Email:</b> ${escapeHtml(contactEmail)}</p>
     ${contactCompany ? `<p><b>Company:</b> ${contactCompany}</p>` : ""}
+    ${contactAddress ? `<p><b>Address:</b> ${contactAddress}</p>` : ""}
     <hr />
     <p><b>Message:</b><br />${contactMessage}</p>
     <hr />
