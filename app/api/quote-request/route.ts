@@ -84,6 +84,34 @@ export async function POST(req: NextRequest) {
       },
     };
 
+    // Spam guard (10 Dec 2026): a fake "family office" (Ormsby Capital)
+    // keeps submitting this form under rotating names from the same
+    // phone numbers. Silently accept-and-drop matches: return a normal
+    // success response with a reference number, but save nothing, sync
+    // nothing and send no notification email, so they cannot tell they
+    // were filtered.
+    const phoneDigits = (doc.contact.phone || "")
+      .replace(/\D/g, "")
+      .replace(/^1(?=\d{10}$)/, "");
+    const haystack = [
+      doc.contact.firstName,
+      doc.contact.lastName,
+      doc.contact.email,
+      doc.details.projectDetails,
+      doc.other,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    const BLOCKED_PHONES = ["5189090749", "7163855541"];
+    if (BLOCKED_PHONES.includes(phoneDigits) || haystack.includes("ormsby")) {
+      logger.info("Dropped spam quote request", { source: "quote-request" });
+      return NextResponse.json(
+        { success: true, referenceNumber: generateReferenceNumber() },
+        { status: 201 }
+      );
+    }
+
     // Retry a few times in the extremely unlikely event of a reference collision.
     let created: CreatedQuoteRequest | null = null;
     let referenceNumber = "";
