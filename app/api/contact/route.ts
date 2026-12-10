@@ -29,6 +29,17 @@ export async function POST(req: Request) {
       );
     }
 
+    // Spam guard (10 Dec 2026): same Ormsby Capital form spam as the
+    // quote-request endpoint. Accept-and-drop silently: normal success
+    // response, nothing saved, no notification email.
+    const contactHaystack = [name, email, message, company]
+      .join(" ")
+      .toLowerCase();
+    if (contactHaystack.includes("ormsby")) {
+      logger.info("Dropped spam contact message", { source: "contact" });
+      return NextResponse.json({ ok: true }, { status: 201 });
+    }
+
     await connectDB();
     const newContact = await Contact.create({
       name,
