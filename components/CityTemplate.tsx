@@ -639,13 +639,27 @@ export default async function CityTemplate({ city, locale }: { city: City; local
     : isEs
       ? `Diagnóstico rápido, comunicación clara y servicio confiable en ${name} y ${county}.`
       : `Quick diagnosis, clear communication, and reliable service across ${name} and ${county}.`;
-  const gallerySub = isHub
-    ? isEs
-      ? "Trabajos reales de sprinkler de CallTechCare en Miami-Dade y Broward."
-      : "Real sprinkler work by CallTechCare across Miami and Broward."
-    : isEs
-      ? `Trabajos reales de sprinkler de CallTechCare en ${name} y ${county}.`
-      : `Real sprinkler work by CallTechCare across ${name} and ${county}.`;
+  // The four shared gallery photos used as filler in cities that do not
+  // have real job photos yet. A city only gets the city-specific gallery
+  // subtitle when its gallery holds at least one real photo taken in that
+  // city; otherwise the subtitle stays neutral (Miami-Dade and Broward).
+  const genericGalleryRefs = new Set([
+    "image-6120f13ca37bb09c75a7687af063c8a045b82ed1-1320x904-jpg",
+    "image-bc5aa7c65e5c02afad22df4a6ab125528280eb2d-1232x1320-jpg",
+    "image-232c961b8b1512926ae7f989c6c6a16d0b3b414b-1200x1600-jpg",
+    "image-21a2632358c4e5dde2158083c2d144f946340daa-1200x1600-jpg",
+  ]);
+  const hasRealGalleryPhotos = (city.gallery ?? []).some(
+    (img) => img.asset?._ref && !genericGalleryRefs.has(img.asset._ref),
+  );
+  const gallerySub =
+    isHub || !hasRealGalleryPhotos
+      ? isEs
+        ? "Trabajos reales de sprinkler de CallTechCare en Miami-Dade y Broward."
+        : "Real sprinkler work by CallTechCare across Miami and Broward."
+      : isEs
+        ? `Trabajos reales de sprinkler de CallTechCare en ${name} y ${county}.`
+        : `Real sprinkler work by CallTechCare across ${name} and ${county}.`;
   const faqHeading = isEs
     ? `Preguntas Frecuentes Sobre Reparación de Sprinklers en ${name}`
     : `Frequently Asked Questions About Sprinkler Repair in ${name}`;
