@@ -22,11 +22,13 @@ import {
  * null / [] and every consumer HIDES the rating/count instead of
  * showing a stale number.
  *
- * One in-memory cache (1 hour) lets the rating summary and the review
- * list share a single Sanity read per render. Only successful reads are
- * cached — a failed read is never cached. The copy changes at most once
- * a day, and new reviews can take up to a day to appear; the on-demand
- * revalidation webhook refreshes the pages when Sanity content changes.
+ * One in-memory cache (1 minute) lets the rating summary and the
+ * review list share a single Sanity read per render. Only successful
+ * reads are cached — a failed read is never cached. The copy changes at
+ * most once a day; right after the daily sync writes it, the sync
+ * purges the fetch's Data Cache tag, so the new copy shows within
+ * about a minute — the short in-memory TTL is what bounds a warm
+ * instance's lag after that purge.
  */
 
 /** Verified public Maps listing for CallTechCare (from the live profile). */
@@ -67,7 +69,7 @@ export function formatGoogleRating(rating: number): string {
   return rating.toFixed(1);
 }
 
-const CACHE_TTL_MS = 3_600_000; // 1 hour
+const CACHE_TTL_MS = 60_000; // 1 minute — see the header note
 let cachedAt = 0;
 let cachedCopy: GoogleReviewsCopy | null = null;
 

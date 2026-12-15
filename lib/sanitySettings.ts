@@ -52,6 +52,12 @@ export type GoogleReviewsCopy = {
   updatedAt?: string;
 };
 
+// Data Cache tag for the reviews-copy fetch below. The daily sync
+// (/api/cron/sync-reviews) purges this tag right after writing the new
+// copy, so the site shows the fresh reviews within about a minute of
+// the sync instead of waiting out the client's 1-hour Data Cache.
+export const GOOGLE_REVIEWS_CACHE_TAG = "google-reviews-copy";
+
 const REVIEWS_COPY_FIELDS = `googleRating, googleReviewCount,
   googleReviews, googleReviewsUpdatedAt`;
 
@@ -64,6 +70,8 @@ export async function getGoogleReviewsCopy(): Promise<GoogleReviewsCopy | null> 
       googleReviewsUpdatedAt?: string;
     } | null>(
       `*[_type == "siteSettings" && _id == "site-settings"][0]{${REVIEWS_COPY_FIELDS}}`,
+      {},
+      { next: { revalidate: 3600, tags: [GOOGLE_REVIEWS_CACHE_TAG] } },
     );
     if (!doc) return null;
     return {
