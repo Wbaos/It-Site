@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { sanity } from "@/lib/sanity";
+import { GOOGLE_REVIEWS_CACHE_TAG } from "@/lib/sanitySettings";
 import { fetchGoogleReviewsData } from "@/lib/gbp-reviews";
 
 export const dynamic = "force-dynamic";
@@ -121,10 +122,13 @@ export async function GET(request: Request) {
     );
   }
 
-  // New copy is live in Sanity; refresh the two pages that render the
-  // review sections so visitors see it without waiting for ISR. A
-  // revalidate failure must not fail the sync itself.
+  // New copy is live in Sanity; purge the reviews-copy Data Cache tag
+  // and refresh the two pages that render the review sections, so
+  // visitors see the new copy within about a minute instead of waiting
+  // out the 1-hour caches. A revalidate failure must not fail the sync
+  // itself.
   try {
+    revalidateTag(GOOGLE_REVIEWS_CACHE_TAG);
     revalidatePath("/", "page");
     revalidatePath("/es", "page");
   } catch (err) {
