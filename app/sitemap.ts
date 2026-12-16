@@ -2,13 +2,14 @@ import { MetadataRoute } from 'next';
 import { getAllLocationSlugs } from '@/lib/sanityLocations';
 import { sanity } from '@/lib/sanity';
 import { BLOG_ES_PATHS } from '@/lib/blogTwins';
+import { getAllCityServices } from '@/lib/sanityCityServices';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://www.calltechcare.com';
 
     const now = new Date();
 
-    const [locationSlugs, serviceItems, postItems, cityItems] = await Promise.all([
+    const [locationSlugs, serviceItems, postItems, cityItems, cityServiceItems] = await Promise.all([
         getAllLocationSlugs(),
         sanity.fetch<Array<{ slug?: { current?: string }; _updatedAt?: string }>>(
             `*[_type == "service" && enabled == true && defined(slug.current)]{ slug, _updatedAt }`
@@ -22,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             `*[_type == "city" && defined(slug.current) && isHub != true] | order(order asc)
             { slug, esSlug, _updatedAt }`
         ),
+        getAllCityServices().catch(() => []),
     ]);
 
     const locationUrls = (locationSlugs ?? []).map((slug) => ({
@@ -141,6 +143,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         return urls;
     });
 
+
+    // City x service landing pages (pilot): EN path is the document
+    // slug, ES path is /es/ + esSlug, both from the cityService docs.
+    const cityServiceUrls = (cityServiceItems ?? []).flatMap((item) => {
+        const slug = item.slug?.current;
+        if (!slug) return [];
+        const lastModified = item._updatedAt ? new Date(item._updatedAt) : now;
+        const urls = [{
+            url: `${baseUrl}/${slug}`,
+            lastModified,
+            changeFrequency: 'weekly' as const,
+            priority: 0.85,
+        }];
+        if (item.esSlug) {
+            urls.push({
+                url: `${baseUrl}/es/${item.esSlug}`,
+                lastModified,
+                changeFrequency: 'weekly' as const,
+                priority: 0.85,
+            });
+        }
+        return urls;
+    });
 
     return [
         {
@@ -402,6 +427,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
         ...locationUrls,
         ...cityLandingUrls,
+        ...cityServiceUrls,
         ...serviceUrls,
         ...blogPostUrls,
     ];

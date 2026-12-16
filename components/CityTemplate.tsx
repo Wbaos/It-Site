@@ -5,6 +5,11 @@ import Hero from "@/components/sections/Hero";
 import QuickLeadForm from "@/components/QuickLeadForm";
 import { serviceHref } from "@/lib/serviceTwins";
 import { cityHref } from "@/lib/cityTwins";
+import {
+  cityServiceHref,
+  cityServiceLabel,
+  cityServicesForCity,
+} from "@/lib/cityServicePages";
 import { sanityImageUrl } from "@/lib/sanityCities";
 import { resolveSiteSettings, substitutePhonePlaceholders } from "@/lib/sanitySettings";
 import {
@@ -837,6 +842,47 @@ export default async function CityTemplate({ city, locale }: { city: City; local
           </section>
         );
       })}
+
+      {/* City x service subpages (pilot): only the cities listed in
+          the cityServicePages registry render this box, linking the
+          city page to its dedicated installation and new-well pages.
+          Every other city page renders nothing here. */}
+      {cityServicesForCity(slug).length ? (
+        <section
+          className="spr-landing-section"
+          aria-label={isEs ? "Servicios en esta ciudad" : "Services in this city"}
+        >
+          <div className="spr-landing">
+            <div className="related-services-box">
+              <h2>
+                {isEs
+                  ? `Servicios de sprinklers en ${name}`
+                  : `Sprinkler services in ${name}`}
+              </h2>
+              <p className="related-services-intro">
+                {isEs
+                  ? `Además de reparaciones, instalamos sistemas de sprinklers nuevos y pozos nuevos en ${name}, cada uno con su propia página:`
+                  : `Beyond repairs, we install new sprinkler systems and new wells in ${name}, each with its own page:`}
+              </p>
+              <ol className="heritage-related-list">
+                {cityServicesForCity(slug).map((e, i) => (
+                  <li key={e.serviceKey} className="heritage-related-row">
+                    <Link href={cityServiceHref(e, locale)} className="heritage-related-link">
+                      <span className="heritage-related-num" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="heritage-related-text">
+                        <span className="heritage-related-title">{cityServiceLabel(e, locale)}</span>
+                      </span>
+                      <span className="heritage-related-arrow" aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Google reviews, same section as the home page (same Sanity copy,
           same text-only filter): city pages had only the 5.0 hero stat and

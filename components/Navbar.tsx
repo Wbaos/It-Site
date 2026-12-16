@@ -139,6 +139,12 @@ export default function Navbar({
     "/sprinkler-repair-cutler-bay": "/es/reparacion-de-sprinklers-cutler-bay",
     "/sprinkler-repair-plantation": "/es/reparacion-de-sprinklers-plantation",
     "/sprinkler-repair-coral-springs": "/es/reparacion-de-sprinklers-coral-springs",
+    "/sprinkler-installation-davie": "/es/instalacion-de-sprinklers-davie",
+    "/new-well-installation-davie": "/es/pozo-nuevo-davie",
+    "/sprinkler-installation-pembroke-pines": "/es/instalacion-de-sprinklers-pembroke-pines",
+    "/new-well-installation-pembroke-pines": "/es/pozo-nuevo-pembroke-pines",
+    "/sprinkler-installation-miramar": "/es/instalacion-de-sprinklers-miramar",
+    "/new-well-installation-miramar": "/es/pozo-nuevo-miramar",
     "/services/sprinkler-repair-and-installation":
       "/es/reparacion-e-instalacion-de-sprinklers",
     "/services/sprinkler-leak-repair":
@@ -249,6 +255,12 @@ export default function Navbar({
     "/es/reparacion-de-sprinklers-cutler-bay": "/sprinkler-repair-cutler-bay",
     "/es/reparacion-de-sprinklers-plantation": "/sprinkler-repair-plantation",
     "/es/reparacion-de-sprinklers-coral-springs": "/sprinkler-repair-coral-springs",
+    "/es/instalacion-de-sprinklers-davie": "/sprinkler-installation-davie",
+    "/es/pozo-nuevo-davie": "/new-well-installation-davie",
+    "/es/instalacion-de-sprinklers-pembroke-pines": "/sprinkler-installation-pembroke-pines",
+    "/es/pozo-nuevo-pembroke-pines": "/new-well-installation-pembroke-pines",
+    "/es/instalacion-de-sprinklers-miramar": "/sprinkler-installation-miramar",
+    "/es/pozo-nuevo-miramar": "/new-well-installation-miramar",
     "/es/reparacion-e-instalacion-de-sprinklers":
       "/services/sprinkler-repair-and-installation",
     "/es/reparacion-de-fugas-de-sprinklers":
