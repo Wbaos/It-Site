@@ -262,51 +262,8 @@ export default async function CityServiceTemplate({
         </div>
       </section>
 
-      {(doc.sections ?? []).map((sec, i) => {
-        const heading = pick(sec.heading, sec.headingEs, locale);
-        const intro = pick(sec.intro, sec.introEs, locale);
-        const items = isEs && sec.itemsEs?.length ? sec.itemsEs : sec.items ?? [];
-        if (!heading && !intro && !items.length) return null;
-        return (
-          <section key={sec._key ?? i} className="spr-landing-section">
-            <div className="spr-landing">
-              {heading ? <h2 className="spr-landing-title">{heading}</h2> : null}
-              {intro ? <p className="spr-landing-sub">{sub(intro)}</p> : null}
-              {items.length ? (
-                <div className="spr-extra-cards">
-                  {items.map((item, j) => {
-                    const parts = splitExtraItem(sub(item));
-                    return (
-                      <article key={j} className="spr-extra-card">
-                        <span className="spr-extra-num" aria-hidden="true">
-                          {String(j + 1).padStart(2, "0")}
-                        </span>
-                        <div className="spr-extra-card-text">
-                          {parts.title ? (
-                            <h3 className="spr-extra-card-title">{parts.title}</h3>
-                          ) : null}
-                          <p>{parts.body}</p>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </div>
-          </section>
-        );
-      })}
-
-      <GoogleReviewsCTA locale={locale} />
-
-      <QuickLeadForm
-        locale={locale}
-        service={{ service: entry.serviceSlug }}
-        cityName={cityName}
-        phoneTel={settings.phoneTel}
-        phoneDisplay={settings.phoneDisplay}
-      />
-
+      {/* Gallery right after the intro, same as the city pages:
+          real job photos before the long text sections. */}
       {(doc.gallery ?? []).length ? (
         <section
           className="spr-landing-section"
@@ -353,6 +310,51 @@ export default async function CityServiceTemplate({
           </div>
         </section>
       ) : null}
+
+      {(doc.sections ?? []).map((sec, i) => {
+        const heading = pick(sec.heading, sec.headingEs, locale);
+        const intro = pick(sec.intro, sec.introEs, locale);
+        const items = isEs && sec.itemsEs?.length ? sec.itemsEs : sec.items ?? [];
+        if (!heading && !intro && !items.length) return null;
+        return (
+          <section key={sec._key ?? i} className="spr-landing-section">
+            <div className="spr-landing">
+              {heading ? <h2 className="spr-landing-title">{heading}</h2> : null}
+              {intro ? <p className="spr-landing-sub">{sub(intro)}</p> : null}
+              {items.length ? (
+                <div className="spr-extra-cards">
+                  {items.map((item, j) => {
+                    const parts = splitExtraItem(sub(item));
+                    return (
+                      <article key={j} className="spr-extra-card">
+                        <span className="spr-extra-num" aria-hidden="true">
+                          {String(j + 1).padStart(2, "0")}
+                        </span>
+                        <div className="spr-extra-card-text">
+                          {parts.title ? (
+                            <h3 className="spr-extra-card-title">{parts.title}</h3>
+                          ) : null}
+                          <p>{parts.body}</p>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
+          </section>
+        );
+      })}
+
+      <GoogleReviewsCTA locale={locale} />
+
+      <QuickLeadForm
+        locale={locale}
+        service={{ service: entry.serviceSlug }}
+        cityName={cityName}
+        phoneTel={settings.phoneTel}
+        phoneDisplay={settings.phoneDisplay}
+      />
 
       <section
         className="spr-landing-section"

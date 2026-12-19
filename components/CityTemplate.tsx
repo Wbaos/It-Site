@@ -805,6 +805,54 @@ export default async function CityTemplate({ city, locale }: { city: City; local
         </div>
       </section>
 
+      {/* Our Work gallery, right after the intro: real job photos
+          are the strongest proof on the page, so they sit before
+          the long text sections instead of at the bottom. */}
+      <section className="spr-landing-section" aria-label={t.ariaWork}>
+        <div className="spr-landing">
+          <h2 className="spr-landing-title">{t.ourWorkTitle}</h2>
+          <p className="spr-landing-sub">{gallerySub}</p>
+          <div
+            className="spr-gallery-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "16px",
+            }}
+          >
+            {(city.gallery ?? []).map((img, i) => {
+              // next/image (was a plain <img> at a fixed ?w=900): the
+              // gallery grid is 240px+ columns, so with `sizes` a phone
+              // picks 640/828w (~113 KB for the 5712px file) instead of
+              // the fixed 949 KB. One shared template covers all 32
+              // city pages, EN + ES. The src is the bare Sanity asset
+              // URL — no ?w= baked in, so next/image chooses the width.
+              const src = sanityImageUrl(img.asset?._ref);
+              // next/image throws on an empty src (a plain <img> only
+              // showed a broken image), so skip gallery entries whose
+              // asset reference is missing instead of rendering them.
+              if (!src) return null;
+              const alt = pick(img.alt, img.altEs, locale);
+              const caption = pick(img.caption, img.captionEs, locale);
+              return (
+                <figure key={`${src}-${i}`} style={{ margin: 0 }}>
+                  <Image
+                    src={src}
+                    alt={alt}
+                    width={900}
+                    height={675}
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    style={{ width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "12px", display: "block" }}
+                  />
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Extra content sections from Sanity (heading + intro + bullets),
           shown after the intro and before the lead form. Generic: any city
           with extraSections renders them. */}
@@ -972,51 +1020,6 @@ export default async function CityTemplate({ city, locale }: { city: City; local
             <Link href={detailsHref}>{t.ctaLink2}</Link>
             {t.ctaSuffix}
           </p>
-        </div>
-      </section>
-
-      <section className="spr-landing-section" aria-label={t.ariaWork}>
-        <div className="spr-landing">
-          <h2 className="spr-landing-title">{t.ourWorkTitle}</h2>
-          <p className="spr-landing-sub">{gallerySub}</p>
-          <div
-            className="spr-gallery-grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-              gap: "16px",
-            }}
-          >
-            {(city.gallery ?? []).map((img, i) => {
-              // next/image (was a plain <img> at a fixed ?w=900): the
-              // gallery grid is 240px+ columns, so with `sizes` a phone
-              // picks 640/828w (~113 KB for the 5712px file) instead of
-              // the fixed 949 KB. One shared template covers all 32
-              // city pages, EN + ES. The src is the bare Sanity asset
-              // URL — no ?w= baked in, so next/image chooses the width.
-              const src = sanityImageUrl(img.asset?._ref);
-              // next/image throws on an empty src (a plain <img> only
-              // showed a broken image), so skip gallery entries whose
-              // asset reference is missing instead of rendering them.
-              if (!src) return null;
-              const alt = pick(img.alt, img.altEs, locale);
-              const caption = pick(img.caption, img.captionEs, locale);
-              return (
-                <figure key={`${src}-${i}`} style={{ margin: 0 }}>
-                  <Image
-                    src={src}
-                    alt={alt}
-                    width={900}
-                    height={675}
-                    loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    style={{ width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "12px", display: "block" }}
-                  />
-                  <figcaption>{caption}</figcaption>
-                </figure>
-              );
-            })}
-          </div>
         </div>
       </section>
 
