@@ -47,6 +47,8 @@ export const BLOG_ES_PATHS: Record<string, string> = {
     "/es/blog/por-que-fallan-sprinklers-broward",
   "why-one-sprinkler-zone-stays-on":
     "/es/blog/por-que-una-zona-de-sprinklers-se-queda-encendida",
+  "sprinkler-head-replacement-signs":
+    "/es/blog/senales-reemplazar-cabezales-sprinklers",
 };
 
 export function blogHref(slug: string, locale: "en" | "es"): string {
