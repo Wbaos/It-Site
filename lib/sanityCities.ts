@@ -21,6 +21,17 @@ export type CityGalleryImage = {
   captionEs?: string;
 };
 
+// Same shape as the videos stored on service documents: a file asset
+// plus a poster image. Title/caption are shared across locales, like on
+// services.
+export type CityVideo = {
+  _key?: string;
+  title?: string;
+  caption?: string;
+  poster?: { asset?: { _ref?: string; _type?: string }; alt?: string };
+  videoFile?: { asset?: { _ref?: string; _type?: string } };
+};
+
 export type CityExtraSection = {
   _key?: string;
   heading?: string;
@@ -56,6 +67,7 @@ export type City = {
   extraSections?: CityExtraSection[];
   highlightsVariant?: string;
   gallery?: CityGalleryImage[];
+  videos?: CityVideo[];
   metaTitle?: string;
   metaDescription?: string;
   heroTitle1Es?: string;
@@ -80,6 +92,7 @@ const CITY_FIELDS = `name, slug, esSlug, isHub, order, county, hubSlug, hubLabel
   localFaqs[]{q, a}, faqOverrides[]{index, q, a}, faqsOverride[]{q, a},
   extraSections[]{_key, heading, headingEs, intro, introEs, items, itemsEs},
   highlightsVariant, gallery[]{asset, alt, altEs, caption, captionEs},
+  videos[]{_key, title, caption, poster{asset, alt}, videoFile{asset}},
   metaTitle, metaDescription, heroTitle1Es, heroTitle2Es, heroSubtitleEs,
   heroBadgeEs, heroImageAltEs, seoIntroTitleEs, introP1Es,
   areaSegmentsEs[]{text, linkText, linkHref}, localFaqsEs[]{q, a},
@@ -155,4 +168,13 @@ export function sanityImageUrl(ref: string | undefined): string {
   const m = ref.match(/^image-(.+)-([a-z0-9]+)$/);
   if (!m) return "";
   return `https://cdn.sanity.io/images/celkrwoq/production/${m[1]}.${m[2]}?auto=format&w=1100`;
+}
+
+// Sanity file asset ref ("file-<hash>-mp4") -> CDN URL, for the gallery
+// videos stored on city documents.
+export function sanityFileUrl(ref: string | undefined): string {
+  if (!ref) return "";
+  const m = ref.match(/^file-(.+)-([a-z0-9]+)$/);
+  if (!m) return "";
+  return `https://cdn.sanity.io/files/celkrwoq/production/${m[1]}.${m[2]}`;
 }
