@@ -10,7 +10,8 @@ import {
   cityServiceLabel,
   cityServicesForCity,
 } from "@/lib/cityServicePages";
-import { sanityImageUrl } from "@/lib/sanityCities";
+import { sanityFileUrl, sanityImageUrl } from "@/lib/sanityCities";
+import CityGalleryVideo from "@/components/CityGalleryVideo";
 import { resolveSiteSettings, substitutePhonePlaceholders } from "@/lib/sanitySettings";
 import {
   getGoogleRatingSummary,
@@ -820,6 +821,23 @@ export default async function CityTemplate({ city, locale }: { city: City; local
               gap: "16px",
             }}
           >
+            {(city.videos ?? []).map((video, i) => {
+              // Videos lead the gallery, like on the service pages:
+              // autoplay, muted, looping, inline, poster while it loads,
+              // no controls in the grid. Skip entries whose file
+              // reference is missing instead of rendering a broken player.
+              const src = sanityFileUrl(video.videoFile?.asset?._ref);
+              if (!src) return null;
+              const poster = sanityImageUrl(video.poster?.asset?._ref);
+              return (
+                <CityGalleryVideo
+                  key={`${src}-${i}`}
+                  src={src}
+                  poster={poster || undefined}
+                  caption={video.caption ?? video.title ?? ""}
+                />
+              );
+            })}
             {(city.gallery ?? []).map((img, i) => {
               // next/image (was a plain <img> at a fixed ?w=900): the
               // gallery grid is 240px+ columns, so with `sizes` a phone
