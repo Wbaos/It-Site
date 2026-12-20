@@ -58,7 +58,7 @@ export default function ServiceGalleryClient({
         caption: v.caption,
       }));
 
-    return [...imageItems, ...videoItems];
+    return [...videoItems, ...imageItems];
   }, [gallery, videos, serviceTitle]);
 
   const [open, setOpen] = useState(false);
@@ -212,11 +212,16 @@ export default function ServiceGalleryClient({
               <div key={`gallery-item-${idx}`} className="service-gallery-media">
                 <video
                   className="service-gallery-video"
-                  controls
+                  autoPlay
+                  muted
+                  loop
                   preload="metadata"
                   playsInline
                   poster={item.posterUrl || undefined}
                   src={item.url}
+                  ref={(el) => {
+                    if (el) el.muted = true;
+                  }}
                   onError={(e) => {
                     // eslint-disable-next-line no-console
                     console.error("Service gallery video failed to load:", item.url, e.currentTarget.error);
