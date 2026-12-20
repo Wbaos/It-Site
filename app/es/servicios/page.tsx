@@ -300,6 +300,7 @@ export default async function ServicesPageEs() {
                           <div className="services-list-card-image-wrapper">
                             <Image
                               src={urlFor(service.image)
+                                .width(800)
                                 .auto("format")
                                 .url()}
                               alt={`${service.titleEs || service.title} servicio`}

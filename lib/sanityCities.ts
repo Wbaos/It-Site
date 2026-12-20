@@ -154,5 +154,5 @@ export function sanityImageUrl(ref: string | undefined): string {
   if (!ref) return "";
   const m = ref.match(/^image-(.+)-([a-z0-9]+)$/);
   if (!m) return "";
-  return `https://cdn.sanity.io/images/celkrwoq/production/${m[1]}.${m[2]}`;
+  return `https://cdn.sanity.io/images/celkrwoq/production/${m[1]}.${m[2]}?auto=format&w=1100`;
 }

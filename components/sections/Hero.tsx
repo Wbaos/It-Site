@@ -60,7 +60,7 @@ export default function Hero({
   // instead of upscaling a 1920px source to 2048px. The raw file is
   // 5712x4284 (5.6 MB); the CDN resize is what keeps it off the LCP
   // budget, same as before, only now the width is chosen per viewport.
-  imageSrc = "https://cdn.sanity.io/images/celkrwoq/production/5deeea70b525963987af93601f412cebdbede547-5712x4284.webp",
+  imageSrc = "https://cdn.sanity.io/images/celkrwoq/production/5deeea70b525963987af93601f412cebdbede547-5712x4284.webp?auto=format&w=1600",
   mobileImageSrc,
   imageAlt = "Sprinkler system working",
   stats = [

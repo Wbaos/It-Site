@@ -295,6 +295,7 @@ export default async function ServicesPage() {
                           <div className="services-list-card-image-wrapper">
                             <Image
                               src={urlFor(service.image)
+                                .width(800)
                                 .auto("format")
                                 .url()}
                               alt={`${service.title} service`}
