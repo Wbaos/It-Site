@@ -1274,7 +1274,7 @@ export default async function ServicePage({
           {service.image?.asset?.url && (
             <div className="service-image">
               <Image
-                src={service.image.asset.url}
+                src={`${service.image.asset.url}?auto=format&w=1400`}
                 alt={service.image.alt || service.title}
                 width={700}
                 height={400}

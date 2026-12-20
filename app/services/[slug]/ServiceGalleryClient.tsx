@@ -43,7 +43,7 @@ export default function ServiceGalleryClient({
       .filter((img) => Boolean(img?.asset?.url))
       .map((img) => ({
         kind: "image",
-        url: img.asset!.url!,
+        url: `${img.asset!.url!}?auto=format&w=1100`,
         alt: img.alt || serviceTitle || "Service photo",
       }));
 
@@ -53,7 +53,7 @@ export default function ServiceGalleryClient({
         kind: "video",
         url: v.videoFile!.asset!.url!,
         mimeType: v.videoFile?.asset?.mimeType,
-        posterUrl: v.poster?.asset?.url,
+        posterUrl: v.poster?.asset?.url ? `${v.poster.asset.url}?auto=format&w=1100` : undefined,
         title: v.title,
         caption: v.caption,
       }));

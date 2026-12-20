@@ -220,7 +220,7 @@ export default async function LocationDetail({ slug, locale = "en" }: { slug: st
       <section className="location-hero-section">
         {location.heroImage && (
           <Image
-            src={urlFor(location.heroImage).auto("format").url()}
+            src={urlFor(location.heroImage).width(1600).auto("format").url()}
             alt={location.city}
             fill
             sizes="100vw"

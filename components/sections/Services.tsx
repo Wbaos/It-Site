@@ -168,7 +168,7 @@ export default async function Services({ locale = "en" }: { locale?: "en" | "es"
               {s.image?.asset && (
                 <span className="heritage-service-card-photo">
                   <Image
-                    src={urlFor(s.image).url()}
+                    src={urlFor(s.image).width(800).auto("format").url()}
                     alt=""
                     width={800}
                     height={450}
