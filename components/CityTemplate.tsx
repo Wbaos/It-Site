@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { ReactNode } from "react";
 import Hero from "@/components/sections/Hero";
 import QuickLeadForm from "@/components/QuickLeadForm";
@@ -11,7 +10,9 @@ import {
   cityServicesForCity,
 } from "@/lib/cityServicePages";
 import { sanityFileUrl, sanityImageUrl } from "@/lib/sanityCities";
-import CityGalleryVideo from "@/components/CityGalleryVideo";
+import CityGalleryClient, {
+  type CityGalleryItem,
+} from "@/components/CityGalleryClient";
 import { resolveSiteSettings, substitutePhonePlaceholders } from "@/lib/sanitySettings";
 import {
   getGoogleRatingSummary,
@@ -666,6 +667,39 @@ export default async function CityTemplate({ city, locale }: { city: City; local
       : isEs
         ? `Trabajos reales de sprinkler de CallTechCare en ${name} y ${county}.`
         : `Real sprinkler work by CallTechCare across ${name} and ${county}.`;
+  // Items for the "Our Work" gallery, in the order the grid and the
+  // expanded view walk them: videos first, then photos. Entries whose
+  // asset reference is missing are skipped instead of rendering a
+  // broken player or image.
+  const galleryItems: CityGalleryItem[] = [
+    ...(city.videos ?? []).flatMap((video) => {
+      const src = sanityFileUrl(video.videoFile?.asset?._ref);
+      if (!src) return [];
+      const poster = sanityImageUrl(video.poster?.asset?._ref);
+      return [
+        {
+          kind: "video" as const,
+          src,
+          poster: poster || undefined,
+          title: video.title,
+          caption: video.caption,
+        },
+      ];
+    }),
+    ...(city.gallery ?? []).flatMap((img) => {
+      const src = sanityImageUrl(img.asset?._ref);
+      if (!src) return [];
+      return [
+        {
+          kind: "image" as const,
+          src,
+          alt: pick(img.alt, img.altEs, locale),
+          caption: pick(img.caption, img.captionEs, locale),
+        },
+      ];
+    }),
+  ];
+
   const faqHeading = isEs
     ? `Preguntas Frecuentes Sobre Reparación de Sprinklers en ${name}`
     : `Frequently Asked Questions About Sprinkler Repair in ${name}`;
@@ -813,61 +847,7 @@ export default async function CityTemplate({ city, locale }: { city: City; local
         <div className="spr-landing">
           <h2 className="spr-landing-title">{t.ourWorkTitle}</h2>
           <p className="spr-landing-sub">{gallerySub}</p>
-          <div
-            className="spr-gallery-grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-              gap: "16px",
-            }}
-          >
-            {(city.videos ?? []).map((video, i) => {
-              // Videos lead the gallery, like on the service pages:
-              // autoplay, muted, looping, inline, poster while it loads,
-              // no controls in the grid. Skip entries whose file
-              // reference is missing instead of rendering a broken player.
-              const src = sanityFileUrl(video.videoFile?.asset?._ref);
-              if (!src) return null;
-              const poster = sanityImageUrl(video.poster?.asset?._ref);
-              return (
-                <CityGalleryVideo
-                  key={`${src}-${i}`}
-                  src={src}
-                  poster={poster || undefined}
-                  caption={video.caption ?? video.title ?? ""}
-                />
-              );
-            })}
-            {(city.gallery ?? []).map((img, i) => {
-              // next/image (was a plain <img> at a fixed ?w=900): the
-              // gallery grid is 240px+ columns, so with `sizes` a phone
-              // picks 640/828w (~113 KB for the 5712px file) instead of
-              // the fixed 949 KB. One shared template covers all 32
-              // city pages, EN + ES. The src is the bare Sanity asset
-              // URL — no ?w= baked in, so next/image chooses the width.
-              const src = sanityImageUrl(img.asset?._ref);
-              // next/image throws on an empty src (a plain <img> only
-              // showed a broken image), so skip gallery entries whose
-              // asset reference is missing instead of rendering them.
-              if (!src) return null;
-              const alt = pick(img.alt, img.altEs, locale);
-              const caption = pick(img.caption, img.captionEs, locale);
-              return (
-                <figure key={`${src}-${i}`} style={{ margin: 0 }}>
-                  <Image
-                    src={src}
-                    alt={alt}
-                    width={900}
-                    height={675}
-                    loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    style={{ width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "12px", display: "block" }}
-                  />
-                  <figcaption>{caption}</figcaption>
-                </figure>
-              );
-            })}
-          </div>
+          <CityGalleryClient items={galleryItems} />
         </div>
       </section>
 
