@@ -98,7 +98,7 @@ export default function Navbar({
   // falls back to the Spanish home (never a broken page, and never a
   // specific service page that would mislead). Spanish pages link
   // back to their English twin, or to the English home when there is none.
-  // Twin pairs: "/" <-> "/es", the thirty-two city page pairs
+  // Twin pairs: "/" <-> "/es", the thirty-three city page pairs
   // ("/sprinkler-repair-{city}" <-> "/es/reparacion-de-sprinklers-{city}",
   // hub Miami included), the services hub pair ("/services" <->
   // "/es/servicios"), the eleven service page pairs (plus the two
@@ -139,6 +139,7 @@ export default function Navbar({
     "/sprinkler-repair-cutler-bay": "/es/reparacion-de-sprinklers-cutler-bay",
     "/sprinkler-repair-plantation": "/es/reparacion-de-sprinklers-plantation",
     "/sprinkler-repair-coral-springs": "/es/reparacion-de-sprinklers-coral-springs",
+    "/sprinkler-repair-cooper-city": "/es/reparacion-de-sprinklers-cooper-city",
     "/sprinkler-installation-davie": "/es/instalacion-de-sprinklers-davie",
     "/new-well-installation-davie": "/es/pozo-nuevo-davie",
     "/sprinkler-installation-pembroke-pines": "/es/instalacion-de-sprinklers-pembroke-pines",
@@ -267,6 +268,7 @@ export default function Navbar({
     "/es/reparacion-de-sprinklers-cutler-bay": "/sprinkler-repair-cutler-bay",
     "/es/reparacion-de-sprinklers-plantation": "/sprinkler-repair-plantation",
     "/es/reparacion-de-sprinklers-coral-springs": "/sprinkler-repair-coral-springs",
+    "/es/reparacion-de-sprinklers-cooper-city": "/sprinkler-repair-cooper-city",
     "/es/instalacion-de-sprinklers-davie": "/sprinkler-installation-davie",
     "/es/pozo-nuevo-davie": "/new-well-installation-davie",
     "/es/instalacion-de-sprinklers-pembroke-pines": "/sprinkler-installation-pembroke-pines",
