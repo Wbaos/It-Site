@@ -98,7 +98,7 @@ export default function Navbar({
   // falls back to the Spanish home (never a broken page, and never a
   // specific service page that would mislead). Spanish pages link
   // back to their English twin, or to the English home when there is none.
-  // Twin pairs: "/" <-> "/es", the thirty-three city page pairs
+  // Twin pairs: "/" <-> "/es", the thirty-three city page pairs (Cooper City included)
   // ("/sprinkler-repair-{city}" <-> "/es/reparacion-de-sprinklers-{city}",
   // hub Miami included), the services hub pair ("/services" <->
   // "/es/servicios"), the eleven service page pairs (plus the two
