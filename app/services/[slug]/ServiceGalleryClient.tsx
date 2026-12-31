@@ -33,11 +33,14 @@ export default function ServiceGalleryClient({
   serviceTitle,
   gallery,
   videos,
+  locale = "en",
 }: {
   serviceTitle?: string;
   gallery?: GalleryImage[];
   videos?: GalleryVideo[];
+  locale?: "en" | "es";
 }) {
+  const isSpanish = locale === "es";
   const items = useMemo<MediaItem[]>(() => {
     const imageItems: MediaItem[] = (Array.isArray(gallery) ? gallery : [])
       .filter((img) => Boolean(img?.asset?.url))
@@ -172,8 +175,8 @@ export default function ServiceGalleryClient({
             </span>
 
             <div>
-              <h2 className="service-gallery-title">Gallery</h2>
-              <p className="service-gallery-subtitle">Photos and videos from our work</p>
+              <h2 className="service-gallery-title">{isSpanish ? "Galería" : "Gallery"}</h2>
+              <p className="service-gallery-subtitle">{isSpanish ? "Fotos y videos de nuestro trabajo" : "Photos and videos from our work"}</p>
             </div>
           </div>
         </div>
@@ -187,7 +190,7 @@ export default function ServiceGalleryClient({
                   type="button"
                   className="service-gallery-media service-gallery-mediaBtn"
                   onClick={() => openAt(idx)}
-                  aria-label="Expand image"
+                  aria-label={isSpanish ? "Ampliar imagen" : "Expand image"}
                 >
                   <Image
                     src={item.url}
@@ -227,14 +230,14 @@ export default function ServiceGalleryClient({
                     console.error("Service gallery video failed to load:", item.url, e.currentTarget.error);
                   }}
                 >
-                  Your browser does not support the video tag.
+                  {isSpanish ? "Tu navegador no soporta video." : "Your browser does not support the video tag."}
                 </video>
 
                 <button
                   type="button"
                   className="service-gallery-expandBtn service-gallery-expandBtn--corner"
                   onClick={() => openAt(idx)}
-                  aria-label="Expand video"
+                  aria-label={isSpanish ? "Ampliar video" : "Expand video"}
                 >
                   <ZoomIn size={18} aria-hidden="true" />
                 </button>
@@ -260,7 +263,7 @@ export default function ServiceGalleryClient({
               type="button"
               className="service-gallery-modalClose"
               onClick={() => setOpen(false)}
-              aria-label="Close"
+              aria-label={isSpanish ? "Cerrar" : "Close"}
             >
               <X size={18} />
             </button>
@@ -274,7 +277,7 @@ export default function ServiceGalleryClient({
                     e.stopPropagation();
                     goPrev();
                   }}
-                  aria-label="Previous"
+                  aria-label={isSpanish ? "Anterior" : "Previous"}
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -286,7 +289,7 @@ export default function ServiceGalleryClient({
                     e.stopPropagation();
                     goNext();
                   }}
-                  aria-label="Next"
+                  aria-label={isSpanish ? "Siguiente" : "Next"}
                 >
                   <ChevronRight size={18} />
                 </button>
@@ -316,7 +319,7 @@ export default function ServiceGalleryClient({
                   <div
                     className="service-gallery-modalPagination"
                     onClick={(e) => e.stopPropagation()}
-                    aria-label="Gallery pagination"
+                    aria-label={isSpanish ? "Paginación de la galería" : "Gallery pagination"}
                     role="navigation"
                   >
                     {items.map((_, idx) => (
@@ -328,7 +331,7 @@ export default function ServiceGalleryClient({
                             ? "service-gallery-modalDot service-gallery-modalDot--active"
                             : "service-gallery-modalDot"
                         }
-                        aria-label={`Go to item ${idx + 1}`}
+                        aria-label={isSpanish ? `Ir al elemento ${idx + 1}` : `Go to item ${idx + 1}`}
                         aria-current={idx === activeIndex ? "true" : undefined}
                         onClick={() => setActiveIndex(idx)}
                       />
@@ -360,7 +363,7 @@ export default function ServiceGalleryClient({
                       );
                     }}
                   >
-                    Your browser does not support the video tag.
+                    {isSpanish ? "Tu navegador no soporta video." : "Your browser does not support the video tag."}
                   </video>
 
                   {(active.title || active.caption) && (
@@ -379,7 +382,7 @@ export default function ServiceGalleryClient({
                   <div
                     className="service-gallery-modalPagination"
                     onClick={(e) => e.stopPropagation()}
-                    aria-label="Gallery pagination"
+                    aria-label={isSpanish ? "Paginación de la galería" : "Gallery pagination"}
                     role="navigation"
                   >
                     {items.map((_, idx) => (
@@ -391,7 +394,7 @@ export default function ServiceGalleryClient({
                             ? "service-gallery-modalDot service-gallery-modalDot--active"
                             : "service-gallery-modalDot"
                         }
-                        aria-label={`Go to item ${idx + 1}`}
+                        aria-label={isSpanish ? `Ir al elemento ${idx + 1}` : `Go to item ${idx + 1}`}
                         aria-current={idx === activeIndex ? "true" : undefined}
                         onClick={() => setActiveIndex(idx)}
                       />

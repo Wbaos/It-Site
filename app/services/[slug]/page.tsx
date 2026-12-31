@@ -1400,6 +1400,7 @@ export default async function ServicePage({
           serviceTitle={displayTitle}
           gallery={service.gallery}
           videos={service.videos}
+          locale={locale}
         />
 
         {includedList.length > 0 && (
