@@ -249,16 +249,19 @@ export default function ServiceGalleryClient({
               </div>
             );
           })}
+          {Array.from({ length: Math.max(0, PAGE_SIZE - visibleItems.length) }).map((_, i) => (
+            <div key={`gallery-placeholder-${i}`} className="service-gallery-media" aria-hidden="true" style={{ visibility: "hidden" }} />
+          ))}
         </div>
 
         {pageCount > 1 && (
           <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:16,marginTop:16}}>
-            <button type="button" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:40,height:40,borderRadius:999,border:"1px solid rgba(0,0,0,.15)",background:"#fff",cursor:"pointer"}} onClick={() => setPage((p) => (p - 1 + pageCount) % pageCount)} aria-label={isSpanish ? "Anterior" : "Previous"}>
-              <ChevronLeft size={18} />
+            <button type="button" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:40,height:40,borderRadius:999,border:"2px solid #c9a227",background:"#0b3d2e",color:"#fff",cursor:"pointer"}} onClick={() => setPage((p) => (p - 1 + pageCount) % pageCount)} aria-label={isSpanish ? "Anterior" : "Previous"}>
+              <ChevronLeft size={22} color="#ffffff" strokeWidth={2.5} />
             </button>
-            <span style={{fontSize:14,opacity:.75}}>{page + 1} / {pageCount}</span>
-            <button type="button" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:40,height:40,borderRadius:999,border:"1px solid rgba(0,0,0,.15)",background:"#fff",cursor:"pointer"}} onClick={() => setPage((p) => (p + 1) % pageCount)} aria-label={isSpanish ? "Siguiente" : "Next"}>
-              <ChevronRight size={18} />
+            <span style={{fontSize:14,color:"#ffffff",opacity:.9}}>{page + 1} / {pageCount}</span>
+            <button type="button" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:40,height:40,borderRadius:999,border:"2px solid #c9a227",background:"#0b3d2e",color:"#fff",cursor:"pointer"}} onClick={() => setPage((p) => (p + 1) % pageCount)} aria-label={isSpanish ? "Siguiente" : "Next"}>
+              <ChevronRight size={22} color="#ffffff" strokeWidth={2.5} />
             </button>
           </div>
         )}
@@ -296,7 +299,7 @@ export default function ServiceGalleryClient({
                   }}
                   aria-label={isSpanish ? "Anterior" : "Previous"}
                 >
-                  <ChevronLeft size={18} />
+                  <ChevronLeft size={22} color="#ffffff" strokeWidth={2.5} />
                 </button>
 
                 <button
@@ -308,7 +311,7 @@ export default function ServiceGalleryClient({
                   }}
                   aria-label={isSpanish ? "Siguiente" : "Next"}
                 >
-                  <ChevronRight size={18} />
+                  <ChevronRight size={22} color="#ffffff" strokeWidth={2.5} />
                 </button>
               </>
             )}
