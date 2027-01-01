@@ -65,6 +65,10 @@ export default function ServiceGalleryClient({
   }, [gallery, videos, serviceTitle]);
 
   const [open, setOpen] = useState(false);
+  const [page, setPage] = useState(0);
+  const PAGE_SIZE = 6;
+  const pageCount = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const visibleItems = items.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
   const [activeIndex, setActiveIndex] = useState(0);
   const [topOffset, setTopOffset] = useState(0);
   const touchStartRef = useRef<{
@@ -182,7 +186,8 @@ export default function ServiceGalleryClient({
         </div>
 
         <div className="service-gallery-grid">
-          {items.map((item, idx) => {
+          {visibleItems.map((item, localIdx) => {
+            const idx = page * PAGE_SIZE + localIdx;
             if (item.kind === "image") {
               return (
                 <button
@@ -245,6 +250,18 @@ export default function ServiceGalleryClient({
             );
           })}
         </div>
+
+        {pageCount > 1 && (
+          <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:16,marginTop:16}}>
+            <button type="button" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:40,height:40,borderRadius:999,border:"1px solid rgba(0,0,0,.15)",background:"#fff",cursor:"pointer"}} onClick={() => setPage((p) => (p - 1 + pageCount) % pageCount)} aria-label={isSpanish ? "Anterior" : "Previous"}>
+              <ChevronLeft size={18} />
+            </button>
+            <span style={{fontSize:14,opacity:.75}}>{page + 1} / {pageCount}</span>
+            <button type="button" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:40,height:40,borderRadius:999,border:"1px solid rgba(0,0,0,.15)",background:"#fff",cursor:"pointer"}} onClick={() => setPage((p) => (p + 1) % pageCount)} aria-label={isSpanish ? "Siguiente" : "Next"}>
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        )}
       </div>
 
       <Dialog
