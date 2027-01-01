@@ -223,7 +223,7 @@ export default function ServiceGalleryClient({
                   autoPlay
                   muted
                   loop
-                  preload="metadata"
+                  preload="auto"
                   playsInline
                   poster={item.posterUrl || undefined}
                   src={item.url}
@@ -370,7 +370,7 @@ export default function ServiceGalleryClient({
                   <video
                     className="service-gallery-modalVideo"
                     controls
-                    preload="metadata"
+                    preload="auto"
                     playsInline
                     poster={active.posterUrl || undefined}
                     src={active.url}
