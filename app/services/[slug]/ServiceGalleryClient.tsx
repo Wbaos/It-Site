@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 type GalleryImage = {
   asset?: { url?: string };
   alt?: string;
+  altEs?: string;
 };
 
 type GalleryVideo = {
@@ -47,7 +48,7 @@ export default function ServiceGalleryClient({
       .map((img) => ({
         kind: "image",
         url: `${img.asset!.url!}?auto=format&w=1100`,
-        alt: img.alt || serviceTitle || "Service photo",
+        alt: (isSpanish ? img.altEs : img.alt) || img.alt || serviceTitle || (isSpanish ? "Foto del servicio" : "Service photo"),
       }));
 
     const videoItems: MediaItem[] = (Array.isArray(videos) ? videos : [])
@@ -62,7 +63,7 @@ export default function ServiceGalleryClient({
       }));
 
     return [...videoItems, ...imageItems];
-  }, [gallery, videos, serviceTitle]);
+  }, [gallery, videos, serviceTitle, isSpanish]);
 
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);

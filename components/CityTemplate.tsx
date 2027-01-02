@@ -609,7 +609,7 @@ export default async function CityTemplate({ city, locale }: { city: City; local
   let cityComparisons: BeforeAfterComparison[] = [];
   try {
     const baServices = await sanity.fetch<any[]>(
-      `*[_type == "service" && slug.current in ["sprinkler-repair-and-installation", "wifi-sprinkler-controller-upgrade"]]{ "slug": slug.current, beforeAfter{ comparisons[citySlug == $slug]{ title, titleEs, beforeImage{asset->{url}, alt}, afterImage{asset->{url}, alt} } } }`,
+      `*[_type == "service" && slug.current in ["sprinkler-repair-and-installation", "wifi-sprinkler-controller-upgrade"]]{ "slug": slug.current, beforeAfter{ comparisons[citySlug == $slug]{ title, titleEs, beforeImage{asset->{url}, alt, altEs}, afterImage{asset->{url}, alt, altEs} } } }`,
       { slug }
     );
     const baOrder = [

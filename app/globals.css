@@ -96,7 +96,7 @@ color: #fff;
   align-items: center;
 }
 .about-page-container{
-  background: #0a1a12;
+  background: #f7f3ea;
 }
 .about-hero {
   text-align: center;
@@ -105,18 +105,18 @@ color: #fff;
 .about-title {
   font-size: 2.3rem;
   font-weight: 700;
-  color: #fff;
+  color: #1c231e;
   margin-bottom: 0.5rem;
 }
 .about-subtitle {
   font-size: 1.15rem;
-  color: #b9c4b2;
+  color: #4a5548;
   margin-bottom: 0;
 }
 .about-section {
   width: 100%;
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 14px;
   padding: 2rem 2rem 1.5rem 2rem;
   margin-bottom: 1.5rem;
@@ -125,11 +125,11 @@ color: #fff;
 .about-heading {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #f7f5ec;
+  color: #1c231e;
   margin-bottom: 0.7rem;
 }
 .about-text {
-  color: #ecefe4;
+  color: #333b34;
   font-size: 1.05rem;
   line-height: 1.7;
   margin-bottom: 0.5rem;
@@ -145,12 +145,12 @@ color: #fff;
   margin-top: 1rem;
 }
 .value-card {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
   padding: 1.1rem 1rem 0.8rem 1rem;
-  color: #ecefe4;
+  color: #333b34;
   min-width: 220px;
   flex: 1 1 220px;
   text-align: left;
@@ -163,8 +163,8 @@ color: #fff;
 .about-cta {
   width: 100%;
   text-align: center;
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 14px;
   padding: 2rem 2rem 1.5rem 2rem;
   box-shadow: 0 2px 12px rgba(0,0,0,0.08);
@@ -176,7 +176,7 @@ color: #fff;
   margin-bottom: 0.7rem;
 }
 .about-cta p {
-  color: #ecefe4;
+  color: #333b34;
   margin-bottom: 1.2rem;
 }
 .about-button {
@@ -383,8 +383,8 @@ color: #fff;
 }
 
 .styled-stat {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 1.1rem;
   padding: 2.2rem 2.5rem 1.7rem 2.5rem;
   flex: 1 1 0;
@@ -10664,8 +10664,8 @@ object-fit: cover;
 }
 
 .service-gallery-box {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 16px;
   padding: 1.75rem;
   max-width: 1200px;
@@ -11349,8 +11349,8 @@ object-fit: cover;
 }
 
 .included-box {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 16px;
   padding: 2rem;
   max-width: 1200px;
@@ -11371,8 +11371,8 @@ object-fit: cover;
    as .included-box. It holds the FULL service description (split into
    paragraphs) so the hero card only needs a short intro. */
 .service-about-box {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 16px;
   padding: 2rem;
   max-width: 1200px;
@@ -11403,8 +11403,8 @@ object-fit: cover;
 /* What to Expect section on service pages: same dark card treatment
    as .included-box, with the visit as 4 numbered steps. */
 .service-expect-box {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 16px;
   padding: 2rem;
   max-width: 1200px;
@@ -11463,8 +11463,8 @@ object-fit: cover;
 /* Related-services cards inside the service detail main content: same dark
    card treatment as .included-box, linking to the specific service pages. */
 .related-services-box {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 16px;
   padding: 2rem;
   max-width: 1200px;
@@ -11603,8 +11603,8 @@ object-fit: cover;
 }
 
 .beforeafter-card {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 16px;
   padding: 1.5rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
@@ -18736,8 +18736,8 @@ details[open] .faq-toggle {
 }
 
 .checkoutClient .card {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 16px;
   padding: 1.75rem;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
@@ -19271,8 +19271,8 @@ details[open] .faq-toggle {
 }
 
 .bookingCustomize .card {
-  background: #12201980;
-  border: 1px solid #24402f;
+  background: #fffdf7;
+  border: 1px solid #e3dcc8;
   border-radius: 16px;
   padding: 1.5rem;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);

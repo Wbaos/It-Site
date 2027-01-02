@@ -365,10 +365,11 @@ export default async function ServicePage({
       category-> { title },
       warranty,
       warrantyEs,
-      image { asset->{ url }, alt },
+      image { asset->{ url }, alt, altEs },
       gallery[]{
         asset-> { url },
-        alt
+        alt,
+        altEs
       },
       videos[]{
         title,
@@ -386,8 +387,8 @@ export default async function ServicePage({
         comparisons[]{
           title,
           titleEs,
-          beforeImage{asset->{url}, alt},
-          afterImage{asset->{url}, alt}
+          beforeImage{asset->{url}, alt, altEs},
+          afterImage{asset->{url}, alt, altEs}
         }
       },
       beforeAfterEs{
@@ -1275,7 +1276,7 @@ export default async function ServicePage({
             <div className="service-image">
               <Image
                 src={`${service.image.asset.url}?auto=format&w=1400`}
-                alt={service.image.alt || service.title}
+                alt={(isSpanish ? service.image.altEs : service.image.alt) || displayTitle}
                 width={700}
                 height={400}
                 className="service-hero"
