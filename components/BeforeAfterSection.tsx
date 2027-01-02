@@ -11,8 +11,8 @@ export type BeforeAfterComparison = {
   // display title in the page locale; the field stays on the type so
   // the GROQ shape typechecks.
   titleEs?: string;
-  beforeImage?: { asset?: { url?: string }; alt?: string };
-  afterImage?: { asset?: { url?: string }; alt?: string };
+  beforeImage?: { asset?: { url?: string }; alt?: string; altEs?: string };
+  afterImage?: { asset?: { url?: string }; alt?: string; altEs?: string };
 };
 
 export type BeforeAfterData = {
@@ -85,7 +85,7 @@ export default function BeforeAfterSection({ data, locale = "en" }: Props) {
               >
                 <Image
                   src={beforeUrl}
-                  alt={active?.beforeImage?.alt || (isSpanish ? "Antes" : "Before")}
+                  alt={(isSpanish ? active?.beforeImage?.altEs : active?.beforeImage?.alt) || active?.beforeImage?.alt || (isSpanish ? "Antes" : "Before")}
                   fill
                   sizes="(max-width: 768px) 100vw, 1000px"
                   className="beforeafter-img"
@@ -99,7 +99,7 @@ export default function BeforeAfterSection({ data, locale = "en" }: Props) {
               >
                 <Image
                   src={afterUrl}
-                  alt={active?.afterImage?.alt || (isSpanish ? "Después" : "After")}
+                  alt={(isSpanish ? active?.afterImage?.altEs : active?.afterImage?.alt) || active?.afterImage?.alt || (isSpanish ? "Después" : "After")}
                   fill
                   sizes="(max-width: 768px) 100vw, 1000px"
                   className="beforeafter-img"
@@ -172,7 +172,7 @@ export default function BeforeAfterSection({ data, locale = "en" }: Props) {
                       <span className="beforeafter-thumbImg">
                         <Image
                           src={thumbUrl}
-                          alt={c?.beforeImage?.alt || c?.afterImage?.alt || (isSpanish ? `Comparación ${idx + 1}` : `Comparison ${idx + 1}`)}
+                          alt={(isSpanish ? (c?.beforeImage?.altEs || c?.afterImage?.altEs) : (c?.beforeImage?.alt || c?.afterImage?.alt)) || c?.beforeImage?.alt || c?.afterImage?.alt || (isSpanish ? `Comparación ${idx + 1}` : `Comparison ${idx + 1}`)}
                           // Fixed 86x58 (the thumb button size): with `fill`
                           // + sizes="96px" Next.js shipped the full 15-entry
                           // srcset (~2.3 KB per thumb) even though the thumb

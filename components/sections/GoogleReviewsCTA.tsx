@@ -40,7 +40,7 @@ export default async function GoogleReviewsCTA({
   // no text rendered as empty cards (name + stars, blank body) — the
   // first card was Juan Figueroa with no text at all. The 3 visible
   // cards must be the most recent WITH text (25 of 30 have text, so
-  // nothing is lost). The 5.0/30 header count is untouched: it comes
+  // nothing is lost). The 5.0/36 header count is untouched: it comes
   // from the summary above, not from this list.
   const reviews = (await getGoogleReviews(locale)).filter(
     (r) => (r.text ?? "").trim().length > 0

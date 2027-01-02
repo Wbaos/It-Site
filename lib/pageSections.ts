@@ -190,7 +190,7 @@ export async function getHomeSections(
     // the cached response after a duplicate comparison was removed
     // from the main service doc in Sanity. Same fields, same data.
     const baServices = await sanity.fetch<any[]>(
-      `*[_type == "service" && slug.current in ["sprinkler-repair-and-installation", "wifi-sprinkler-controller-upgrade"]]{ beforeAfter{ comparisons[]{ afterImage{asset->{url}, alt}, beforeImage{asset->{url}, alt}, titleEs, title } }, "slug": slug.current }`
+      `*[_type == "service" && slug.current in ["sprinkler-repair-and-installation", "wifi-sprinkler-controller-upgrade"]]{ beforeAfter{ comparisons[]{ afterImage{asset->{url}, alt, altEs}, beforeImage{asset->{url}, alt, altEs}, titleEs, title } }, "slug": slug.current }`
     );
     const order = [
       "sprinkler-repair-and-installation",
