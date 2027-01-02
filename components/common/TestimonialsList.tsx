@@ -78,14 +78,25 @@ export default function TestimonialsList({
   // it (no hydration mismatch); after mount a Fisher-Yates shuffle
   // reorders the list, so the first visible reviews differ on every
   // page load instead of always showing the same ones.
-  const [ordered, setOrdered] = useState<Testimonial[]>(items);
+  const uniqueItems = items.filter(
+    (t, i) => items.findIndex((x) => x.name === t.name && x.text === t.text) === i,
+  );
+  const [ordered, setOrdered] = useState<Testimonial[]>(uniqueItems);
   useEffect(() => {
-    const shuffled = [...items];
+    const spanishFirst = (list: Testimonial[]) =>
+      locale !== "es"
+        ? list
+        : [...list].sort((a, b) => {
+            const es = (t: Testimonial) =>
+              /\b(el|la|los|las|de|en|y|muy|gracias|trabajo|servicio|recomiendo)\b/i.test(t.text ?? "") ? 0 : 1;
+            return es(a) - es(b);
+          });
+    const shuffled = [...uniqueItems];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    setOrdered(shuffled);
+    setOrdered(spanishFirst(shuffled));
     // Run once on mount; `items` is static per page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -402,8 +413,10 @@ export default function TestimonialsList({
                   ? fullText
                   : truncateWords(fullText, 15);
 
+                const isClone = canSlide && (i < cols || i >= cols + n);
                 return (
                   <div
+                    aria-hidden={isClone || undefined}
                     className="carousel-slide"
                     ref={(el) => {
                       slideRefs.current[i] = el;
